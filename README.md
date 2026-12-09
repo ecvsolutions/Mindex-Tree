@@ -60,43 +60,53 @@ git clone https://github.com/ecvsolutions/Mindex-Tree && cd Mindex-Tree
 
 Sau đó chỉ cần nói: *"Dùng mindex-tree biến thư mục `docs/` thành kho tri thức"*.
 
-### 2. Các agent khác
+### 2. Cài một lệnh cho mọi agent — `npx skills` (khuyến nghị)
 
-Các agent dưới đây đọc cùng định dạng `SKILL.md` (thư mục có `SKILL.md` + file kèm), chỉ khác **nơi đặt**. Dùng `install.sh` hoặc copy `skills/mindex-tree` vào đúng đường dẫn:
-
-| Agent | Cài cho dự án | Cài toàn cục |
-|---|---|---|
-| **OpenAI Codex (CLI/IDE)** | `.agents/skills/mindex-tree` | `~/.agents/skills/mindex-tree` |
-| **Google Antigravity** | `.agent/skills/mindex-tree` | `~/.gemini/antigravity/skills/mindex-tree` |
-| **Gemini CLI** | `.gemini/skills/mindex-tree` | `~/.gemini/skills/mindex-tree` |
-| **VS Code + GitHub Copilot** | `.github/skills/mindex-tree` | `~/.copilot/skills/mindex-tree` |
+[`skills`](https://github.com/vercel-labs/skills) là CLI cài skill chung cho ~70 agent (Claude Code, Codex, Cursor, Gemini CLI, Antigravity, Copilot, Windsurf, Cline, OpenCode…). Nó tự tìm `skills/mindex-tree/SKILL.md` trong repo này:
 
 ```bash
-./install.sh codex            # hoặc: antigravity | gemini | copilot
-./install.sh antigravity --global
+npx skills add ecvsolutions/Mindex-Tree                       # chọn agent tương tác, cài vào dự án
+npx skills add ecvsolutions/Mindex-Tree -g -a codex -a gemini-cli -y   # cài toàn cục cho agent chỉ định
+npx skills add ecvsolutions/Mindex-Tree --list                # chỉ xem có skill gì
+```
+(Yêu cầu Node.js ≥ 22.20 cho riêng CLI `skills`; bản thân `kb.mjs` chỉ cần Node ≥ 18.)
+
+### 3. Cài tay / từng agent
+
+Mọi agent dưới đây dùng **cùng định dạng** `SKILL.md`; chỉ khác nơi đặt. Mẹo: `.agents/skills/` là đường dẫn dự án chung của Codex, Cursor, Gemini CLI, Antigravity, Copilot, Cline, OpenCode.
+
+| Agent | Dự án | Toàn cục | Lệnh `install.sh` |
+|---|---|---|---|
+| **Claude Code** | `.claude/skills/` | `~/.claude/skills/` | `claude` |
+| **OpenAI Codex** | `.agents/skills/` | `~/.agents/skills/` | `codex` |
+| **Cursor** | `.agents/skills/` | `~/.cursor/skills/` | `cursor` |
+| **Gemini CLI** | `.gemini/skills/` hoặc `.agents/skills/` | `~/.gemini/skills/` | `gemini` |
+| **Google Antigravity** | `.agents/skills/` (cũ: `.agent/skills/`) | `~/.gemini/config/skills/` (cũ: `~/.gemini/antigravity/skills/`) | `antigravity` |
+| **VS Code + Copilot** | `.github/skills/` hoặc `.agents/skills/` | `~/.copilot/skills/` | `copilot` |
+| **Windsurf** | `.windsurf/skills/` | `~/.codeium/windsurf/skills/` | `windsurf` |
+| **Cline / OpenCode** | `.agents/skills/` | `~/.agents/skills/` · `~/.config/opencode/skills/` | `cline` · `opencode` |
+
+```bash
+git clone https://github.com/ecvsolutions/Mindex-Tree && cd Mindex-Tree
+./install.sh codex                 # cài vào dự án hiện tại (.agents/skills)
+./install.sh antigravity --global  # cài toàn cục
 ```
 
-> ⚠️ Các công cụ này đổi đường dẫn khá nhanh. Nếu agent không nhận skill, xem tài liệu "skills" mới nhất của công cụ đó, rồi copy thư mục vào đúng chỗ — nội dung skill không cần đổi.
+Cách riêng của từng công cụ:
+- **Codex:** trong phiên Codex gõ `$skill-installer` và dán link repo; hoặc copy như bảng trên rồi khởi động lại Codex.
+- **Gemini CLI:** `gemini skills install https://github.com/ecvsolutions/Mindex-Tree.git --path skills/mindex-tree` (thêm `--scope workspace` để cài cho dự án). Kiểm tra bằng `/skills list`.
+- **VS Code / Copilot:** bật Agent mode; skill được tự phát hiện từ `.github/skills/`.
+- **Claude.ai / Desktop:** *Settings → Capabilities → Skills → Upload*, chọn [`dist/mindex-tree.skill`](dist/mindex-tree.skill).
 
-### 3. Agent chưa hỗ trợ SKILL.md (Cursor, Windsurf, Cline, Aider, Zed, …)
+> ⚠️ Đường dẫn các công cụ này thay đổi khá nhanh (đối chiếu tháng 12/2026 với tài liệu Codex, VS Code, Antigravity và bảng của `vercel-labs/skills`). Nếu agent không nhận skill, xem tài liệu "skills" mới nhất của công cụ đó — nội dung skill không cần đổi.
 
-Dùng "chế độ tối giản": đặt skill trong repo và trỏ agent tới nó bằng file chỉ dẫn của công cụ đó.
+### 4. Agent chưa hỗ trợ SKILL.md (Zed, Aider, …)
 
-1. Copy `skills/mindex-tree/` vào dự án (giữ nguyên `scripts/` và `references/`).
-2. Dán nội dung [`adapters/AGENTS.snippet.md`](adapters/AGENTS.snippet.md) vào file hướng dẫn của agent:
+Chế độ tối giản — skill vẫn dùng được vì CLI chạy độc lập:
 
-| Công cụ | File/nơi dán |
-|---|---|
-| Codex, nhiều agent mới | `AGENTS.md` |
-| Claude Code | `CLAUDE.md` |
-| Gemini CLI / Antigravity | `GEMINI.md` |
-| Cursor | `.cursor/rules/mindex-tree.mdc` |
-| Windsurf | `.windsurf/rules/mindex-tree.md` |
-| Cline | `.clinerules/mindex-tree.md` |
-| Copilot | `.github/copilot-instructions.md` |
-| Aider | `CONVENTIONS.md` |
-
-Vì CLI chạy độc lập, mọi agent có terminal đều dùng được:
+1. Copy `skills/mindex-tree/` vào dự án (giữ `scripts/` và `references/`).
+2. Dán [`adapters/AGENTS.snippet.md`](adapters/AGENTS.snippet.md) vào file chỉ dẫn của agent: `AGENTS.md` (Codex & nhiều agent), `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, `.windsurf/rules/`, `.clinerules/`, `.github/copilot-instructions.md`, `CONVENTIONS.md` (Aider).
+3. Chạy trực tiếp:
 ```bash
 node skills/mindex-tree/scripts/kb.mjs init --root knowledge --title "Kho tri thức của tôi"
 node knowledge/_tools/kb.mjs find "thời hạn trả lời"
