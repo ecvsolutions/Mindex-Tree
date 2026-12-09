@@ -1,0 +1,11 @@
+{
+  "name": "task-list",
+  "label": "Danh sách công việc / hồ sơ theo mã (bảng Markdown)",
+  "mode": "table",
+  "cite": "id = <doc>/<mã-công-việc> ; nhóm = <doc>/g-<loại>",
+  "outlineSkip": [],
+  "headerKeywords": ["cong viec", "nhiem vu", "task", "han", "deadline", "tien do", "trang thai", "phu trach", "nguoi xu ly", "ho so"],
+  "idColumns": ["^ma( cv| cong viec| ho so| nhiem vu| so)?$", "^(code|id|task id|ma so|so hieu|so ho so)$"],
+  "groupColumns": ["^loai", "phan loai", "^nhom", "^type$", "category", "linh vuc"],
+  "titleColumns": ["noi dung", "ten cong viec", "ten nhiem vu", "tieu de", "trich yeu", "title", "^ten"]
+}
