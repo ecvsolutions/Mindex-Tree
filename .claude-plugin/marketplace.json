@@ -1,0 +1,11 @@
+{
+  "name": "mindex-tree",
+  "owner": { "name": "ECV Solutions" },
+  "plugins": [
+    {
+      "name": "mindex-tree",
+      "source": "./",
+      "description": "Kho tri thức Markdown dạng cây cho AI agent (find/read/update, versioning append-only)."
+    }
+  ]
+}

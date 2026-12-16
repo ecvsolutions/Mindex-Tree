@@ -1,0 +1,8 @@
+{
+  "name": "mindex-tree",
+  "description": "Biến tài liệu (luật, quy chế, kế hoạch, bảng việc, danh sách nhân sự…) thành kho tri thức Markdown dạng cây, agent truy vấn tiết kiệm token.",
+  "version": "1.0.0",
+  "author": { "name": "ECV Solutions" },
+  "repository": "https://github.com/ecvsolutions/Mindex-Tree",
+  "license": "MIT"
+}

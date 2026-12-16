@@ -1,0 +1,28 @@
+{
+  "name": "legal-vn",
+  "label": "Văn bản quy phạm / hành chính có Điều (Luật, Nghị định, Thông tư, Quyết định, Quy chế, Nội quy, Điều lệ...)",
+  "mode": "outline",
+  "cite": "Điều 5 khoản 2 điểm a → <doc>/d5/k2/a ; Chương II → <doc>/c2 ; Mục 1 Chương II → <doc>/c2/m1",
+  "outlineSkip": ["khoan", "diem"],
+  "detect": [
+    { "pattern": "^Điều\\s+\\d+[a-zđ]?\\s*[.:]", "weight": 3 },
+    { "pattern": "^Chương\\s+[IVXLC\\d]+\\b", "weight": 4 },
+    { "pattern": "^Căn cứ\\s", "weight": 1 },
+    { "pattern": "^(LUẬT|NGHỊ ĐỊNH|THÔNG TƯ|QUYẾT ĐỊNH|QUY CHẾ|NỘI QUY|ĐIỀU LỆ|NGHỊ QUYẾT|QUY ĐỊNH)\\b", "weight": 5, "flags": "mu" }
+  ],
+  "levels": [
+    { "type": "phan", "key": "p", "pattern": "^Phần\\s+(?<num>[IVXLC]+|\\d+|thứ\\s+\\S+)\\b", "roman": true, "titleNext": true },
+    { "type": "chuong", "key": "c", "pattern": "^Chương\\s+(?<num>[IVXLC]+|\\d+)\\b", "roman": true, "titleNext": true },
+    { "type": "muc", "key": "m", "pattern": "^Mục\\s+(?<num>\\d+)\\b", "titleNext": true },
+    { "type": "tieumuc", "key": "tm", "pattern": "^Tiểu mục\\s+(?<num>\\d+)\\b", "titleNext": true },
+    { "type": "dieu", "key": "d", "pattern": "^Điều\\s+(?<num>\\d+[a-zđ]?)\\s*[.:]", "flat": true },
+    { "type": "khoan", "key": "k", "pattern": "^(?<num>\\d+)\\.\\s+\\S", "within": ["dieu"] },
+    { "type": "diem", "key": "", "pattern": "^(?<num>[a-zđ])\\)\\s+\\S", "flags": "u", "within": ["khoan", "dieu"] }
+  ],
+  "tail": [
+    "^Nơi nhận\\s*:",
+    "^(Luật|Bộ luật|Nghị quyết) này (đã )?được Quốc hội",
+    "^(TM\\.|KT\\.|Q\\.)\\s",
+    "^CHỦ TỊCH QUỐC HỘI\\s*$"
+  ]
+}

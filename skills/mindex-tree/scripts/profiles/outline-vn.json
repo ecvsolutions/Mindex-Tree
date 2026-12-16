@@ -1,0 +1,20 @@
+{
+  "name": "outline-vn",
+  "label": "Văn bản dàn ý La Mã/số (Kế hoạch, Báo cáo, Hướng dẫn, Công văn, Tờ trình, Thông báo...)",
+  "mode": "outline",
+  "cite": "Mục II → <doc>/p2 ; mục 2 thuộc II → <doc>/p2/m2 ; 2.1 → <doc>/p2/m2/2-1",
+  "outlineSkip": ["diem"],
+  "detect": [
+    { "pattern": "^[IVX]+\\.\\s+\\S", "weight": 3, "flags": "mu" },
+    { "pattern": "^\\d+\\.\\d+\\.?\\s+\\S", "weight": 1 },
+    { "pattern": "^(KẾ HOẠCH|BÁO CÁO|HƯỚNG DẪN|CÔNG VĂN|TỜ TRÌNH|THÔNG BÁO|CHỈ THỊ|ĐỀ ÁN|PHƯƠNG ÁN)\\b", "weight": 5, "flags": "mu" }
+  ],
+  "levels": [
+    { "type": "phan", "key": "p", "pattern": "^(?<num>[IVXLC]+)\\.\\s+\\S", "flags": "u", "roman": true },
+    { "type": "muc", "key": "m", "pattern": "^(?<num>\\d+)\\.\\s+\\S" },
+    { "type": "tieumuc", "key": "", "pattern": "^(?<num>\\d+\\.\\d+)\\.?\\s+\\S" },
+    { "type": "tieumuc2", "key": "", "pattern": "^(?<num>\\d+\\.\\d+\\.\\d+)\\.?\\s+\\S" },
+    { "type": "diem", "key": "", "pattern": "^(?<num>[a-zđ])\\)\\s+\\S", "flags": "u" }
+  ],
+  "tail": ["^Nơi nhận\\s*:"]
+}

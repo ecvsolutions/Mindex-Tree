@@ -1,0 +1,11 @@
+{
+  "name": "org-directory",
+  "label": "Danh sách phòng ban / nhân sự (bảng Markdown)",
+  "mode": "table",
+  "cite": "id = <doc>/<mã-nv hoặc slug-họ-tên> ; phòng = <doc>/g-<slug-phòng>",
+  "outlineSkip": [],
+  "headerKeywords": ["ho ten", "ho va ten", "chuc vu", "phong", "don vi", "bo phan", "nhan su", "department", "dien thoai", "sdt", "email", "can bo"],
+  "idColumns": ["^ma( nv| nhan vien| can bo| ns)?$", "^(id|employee id)$"],
+  "groupColumns": ["^phong( ban)?$", "^don vi", "^bo phan", "department", "^to$", "^khoa$"],
+  "titleColumns": ["ho( va)? ten", "^ten", "name"]
+}

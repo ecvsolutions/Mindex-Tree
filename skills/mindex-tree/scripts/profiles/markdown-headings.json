@@ -1,0 +1,16 @@
+{
+  "name": "markdown-headings",
+  "label": "Tài liệu Markdown theo tiêu đề #, ##, ### (mặc định khi không nhận diện được loại khác)",
+  "mode": "outline",
+  "cite": "id = <doc>/<slug-h1>/<slug-h2>/...",
+  "outlineSkip": [],
+  "baseScore": 1,
+  "detect": [ { "pattern": "^#{1,6}\\s+\\S", "weight": 0.5, "raw": true } ],
+  "levels": [
+    { "type": "h1", "key": "", "pattern": "^#\\s+(?<title>.+)$", "raw": true, "numFromTitle": true },
+    { "type": "h2", "key": "", "pattern": "^##\\s+(?<title>.+)$", "raw": true, "numFromTitle": true },
+    { "type": "h3", "key": "", "pattern": "^###\\s+(?<title>.+)$", "raw": true, "numFromTitle": true },
+    { "type": "h4", "key": "", "pattern": "^####\\s+(?<title>.+)$", "raw": true, "numFromTitle": true },
+    { "type": "h5", "key": "", "pattern": "^#####\\s+(?<title>.+)$", "raw": true, "numFromTitle": true }
+  ]
+}
