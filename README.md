@@ -43,10 +43,26 @@ Yêu cầu: **Node.js ≥ 18** (CLI không có dependency).
 
 ### 1. Claude (chuẩn gốc)
 
-**Claude Code — qua plugin marketplace** (khuyến nghị):
+**Claude Code — cài thành plugin** (khuyến nghị):
+
+Trong phiên Claude Code:
 ```
 /plugin marketplace add ecvsolutions/Mindex-Tree
 /plugin install mindex-tree@mindex-tree
+```
+
+Hoặc trong terminal:
+```bash
+claude plugin marketplace add ecvsolutions/Mindex-Tree
+claude plugin install mindex-tree@mindex-tree
+```
+
+Kiểm tra: `claude plugin list` phải thấy `mindex-tree@mindex-tree` với trạng thái `enabled`. Khi cài thành plugin, skill có tên đầy đủ là `mindex-tree:mindex-tree`.
+
+Cập nhật / gỡ bỏ:
+```bash
+claude plugin marketplace update mindex-tree   # lấy phiên bản mới
+claude plugin uninstall mindex-tree@mindex-tree
 ```
 
 **Claude Code — copy thủ công:**
